@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063b20">
+<title>Abhay Home Kitchen | Order Fresh Homemade Food</title>
+<style>
+:root{--green:#063b20;--green2:#0b572e;--gold:#e6bd45;--cream:#fff9e8;--ink:#18251c}
+*{box-sizing:border-box}body{margin:0;background:#f3f6ef;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:radial-gradient(circle at 50% 10%,#176331,#032713 72%);color:#fff;text-align:center;padding:26px 16px 22px;border-bottom:4px solid var(--gold)}
+.brand{font-family:Georgia,serif;color:#f5d36c;font-size:clamp(32px,7vw,54px);font-style:italic;font-weight:bold;text-shadow:0 2px 10px #000}
+.tag{color:#fff0b9;font-family:Georgia,serif;font-size:18px;margin:4px 0 12px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pill{border:1px solid #d9b74c;color:#ffe9a1;border-radius:99px;padding:6px 11px;font-size:12px}
+.hero{max-width:1000px;margin:18px auto;padding:0 14px}.hero img{width:100%;max-height:380px;object-fit:cover;object-position:center 50%;border-radius:18px;border:2px solid #d8b449;box-shadow:0 8px 24px #173c2222}
+main{max-width:1100px;margin:0 auto;padding:4px 14px 130px}.section-title{display:flex;align-items:center;gap:10px;color:var(--green);font-family:Georgia,serif;font-size:25px;margin:26px 2px 14px}.section-title:after{content:"";height:2px;background:#d9b84d;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}
+.item{background:#fff;border:1px solid #e5dfc8;border-radius:15px;overflow:hidden;display:flex;min-height:132px;box-shadow:0 3px 12px #163c1a0d}
+.item img{width:112px;object-fit:cover;background:#e8eadf}.info{padding:12px;display:flex;flex-direction:column;flex:1;min-width:0}
+.name{font-weight:750;line-height:1.25;color:#173b24}.desc{font-size:12px;color:#667269;line-height:1.35;margin:5px 0 8px;flex:1}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-size:18px;font-weight:800;color:#9b7411}
+.add{border:0;background:var(--green2);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}.add:active{transform:scale(.97)}
+footer{text-align:center;background:#052d19;color:#f7e7ad;padding:22px 14px;margin-top:22px;font-size:13px}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d9decf;box-shadow:0 -5px 22px #102b171a;padding:12px max(14px,calc((100vw - 1050px)/2));display:flex;align-items:center;gap:12px;z-index:5}
+.cartsummary{flex:1;min-width:0}.cartsummary strong{display:block;color:var(--green)}.cartsummary small{color:#68756c}
+.order{background:#128c48;color:white;border:0;border-radius:11px;padding:13px 17px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.note{font-size:11px;color:#69756c;text-align:center;margin:14px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:white;width:min(100%,600px);max-height:82vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}.sheet h2{margin-top:0;color:var(--green)}.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.qty button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:3px 9px}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}.hero{margin-top:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">Abhay</div><div style="font:700 24px Georgia,serif;color:#f4d36e">Home Kitchen</div>
+ <div class="tag">Authentic South Indian Delights</div>
+ <div class="pills"><span class="pill">100% VEG</span><span class="pill">PURE & FRESH</span><span class="pill">HOMEMADE WITH LOVE</span><span class="pill">FRESH INGREDIENTS</span></div>
+</header>
+<div class="hero"><img src="images/original-menu-card.jpg" alt="Abhay Home Kitchen original menu card"></div>
+<main>
+ <div class="section-title">🌿 South Indian</div><div class="grid" id="south"></div>
+ <div class="section-title">🌶️ Snacks</div><div class="grid" id="snacks"></div>
+ <p class="note">Prices are in Indian Rupees (₹). Delivery availability and any delivery charges will be confirmed on WhatsApp.</p>
+</main>
+<footer><strong>ABHAY HOME KITCHEN</strong><br>Fresh • Homemade • Delicious<br>WhatsApp: +91 90083 79188<br>Scan • Choose • Order</footer>
+<div class="cartbar">
+ <div class="cartsummary"><strong id="cartCount">0 items · ₹0</strong><small id="cartHint">Add your favourites to your cart</small></div>
+ <button class="order" onclick="openCart()">View cart & order →</button>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeCart()"><div class="sheet">
+ <h2>Your order</h2><div id="cartLines"></div>
+ <div class="line"><strong>Total</strong><strong id="total">₹0</strong></div>
+ <div class="actions"><button class="add" style="background:#68756c" onclick="closeCart()">Continue browsing</button><button class="order" onclick="sendOrder()">Order on WhatsApp</button></div>
+ <p class="note">Your order will be sent to Abhay Home Kitchen on WhatsApp. The kitchen will confirm availability, delivery and final amount.</p>
+</div></div>
+<script>
+const menu = {"south": [["set-dosa", "Soft & Fluffy Set Dosa", "Soft and fluffy South Indian set dosas served with delicious chutney.", 69], ["tomato-rice", "Classic Tomato Rice Bowl", "Flavorful rice tossed with tangy tomatoes and aromatic South Indian spices.", 69], ["curry-leaf-rice", "Signature Curry Leaf Rice", "Fragrant rice blended with roasted curry leaves and traditional spices.", 69], ["coriander-rice", "Fresh Coriander Rice", "Aromatic rice infused with fresh coriander and mild, flavorful South Indian spices.", 69], ["lemon-rice", "Zesty Lemon Rice with Chutney", "Tangy and refreshing lemon rice served with delicious chutney.", 69], ["veg-rice-bath", "Royal Veg Rice Bath with Chutney", "Aromatic vegetable rice bath cooked with flavorful spices and served with chutney.", 69], ["pongal", "Pongal Delight with Chutney", "Comforting South Indian pongal prepared with aromatic spices and served with chutney.", 69]], "snacks": [["mirchi-bajji", "Crispy Mirchi Bajji", "Crispy golden-fried green chilli fritters with a delicious spicy kick.", 59], ["capsicum-bajji", "Crispy Capsicum Bajji", "Crunchy capsicum fritters coated in a flavorful South Indian batter and fried to perfection.", 59], ["onion-pakoda", "Crispy Onion Pakoda with Green Chutney", "Crispy, golden onion pakodas served with fresh and flavorful green chutney.", 59], ["uggani", "Rayalaseema Uggani with 2 Mirchi Bajji", "Traditional Rayalaseema-style spicy uggani served with two crispy mirchi bajjis.", 79], ["pani-puri", "Street-Style Pani Puri", "Crisp puris filled with tangy, spicy and refreshing flavored pani.", 59], ["sukka-puri", "Street-Style Sukka Puri", "Crunchy puris tossed with flavorful masala for a delicious street-style snack.", 59], ["bhel-puri", "South Spice Bhel Puri", "Crispy puffed rice mixed with fresh vegetables, chutneys and flavorful South Indian spices.", 59], ["masala-maggi", "Veggie Masala Maggi", "Hot and comforting Maggi noodles tossed with fresh vegetables and flavorful masala.", 59], ["chilli-bajji-chaat", "Double-Roasted Chilli Bajji Chaat – 5 Pieces", "Crispy double-roasted chilli bajjis topped with flavorful chaat ingredients for an irresistible spicy treat.", 69]]};
+const phone = "919008379188";
+const cart = {};
+const all = [...menu.south,...menu.snacks];
+function renderGroup(id,items){
+ document.getElementById(id).innerHTML=items.map(x=>`
+ <article class="item">
+  <img src="images/${x[0]}.jpg" alt="${x[1]}">
+  <div class="info"><div class="name">${x[1]}</div><div class="desc">${x[2]}</div>
+   <div class="bottom"><span class="price">₹${x[3]}</span><button class="add" onclick="add('${x[0]}')">+ Add</button></div>
+  </div>
+ </article>`).join("");
+}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function change(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];updateCart();openCart()}
+function totals(){let count=0,total=0;all.forEach(x=>{count+=cart[x[0]]||0;total+=(cart[x[0]]||0)*x[3]});return {count,total}}
+function updateCart(){let t=totals();document.getElementById("cartCount").textContent=`${t.count} item${t.count===1?"":"s"} · ₹${t.total}`;document.getElementById("cartHint").textContent=t.count?"Your favourites are in the cart":"Add your favourites to your cart"}
+function openCart(){let t=totals();document.getElementById("cartLines").innerHTML=t.count?all.filter(x=>cart[x[0]]).map(x=>`<div class="line"><div><strong>${x[1]}</strong><br><small>₹${x[3]} each</small></div><div class="qty"><button onclick="change('${x[0]}',-1)">−</button> ${cart[x[0]]} <button onclick="change('${x[0]}',1)">+</button></div><strong>₹${cart[x[0]]*x[3]}</strong></div>`).join(""):"Your cart is empty. Add some delicious food first.";document.getElementById("total").textContent="₹"+t.total;document.getElementById("modal").classList.add("open")}
+function closeCart(){document.getElementById("modal").classList.remove("open")}
+function sendOrder(){let t=totals();if(!t.count){alert("Your cart is empty.");return}let lines=all.filter(x=>cart[x[0]]).map(x=>`${x[1]} x ${cart[x[0]]} = ₹${cart[x[0]]*x[3]}`);let msg=`Hello Abhay Home Kitchen! I would like to place an order:\\n\\n${lines.join("\\n")}\\n\\nTotal: ₹${t.total}\\nPlease confirm my order, availability and delivery charges.`;window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,"_blank")}
+renderGroup("south",menu.south);renderGroup("snacks",menu.snacks);updateCart();
+</script>
+</body></html>
